@@ -9,8 +9,8 @@
     body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 10px; }
     .field-group { display: none; }
     .field-group.active { display: table-row-group; }
-    td:first-child { text-align: right; font-weight: bold; padding-right: 12px; white-space: nowrap; }
-    td { padding: 2px 0; vertical-align: middle; }
+    td:first-child { text-align: right; font-weight: bold; padding-right: 10px; white-space: nowrap; }
+    td { padding: 1px 0; vertical-align: middle; }
   </style>
 </head>
 <body>
@@ -68,6 +68,24 @@
         <tr><td>Heart Beats Per Mile</td><td><span id="hbpm-value-elliptical"></span></td></tr>
       </tbody>
 
+      <!-- Gym Bike fields -->
+      <tbody class="field-group" id="fields-gym-bike">
+        <tr><td>Duration (hh:mm:ss)</td><td><input type="text" name="duration" id="duration-gym-bike" placeholder="00:20:05" pattern="\d{2}:\d{2}:\d{2}" oninput="updateDecimalGymBike()"></td></tr>
+        <tr><td>Miles</td><td><input type="number" name="miles" id="miles-gym-bike" step="0.01" min="0" oninput="calculateMPHGymBike(); calculateCaloriesPerMileGymBike(); calculateMinutesPerMileGymBike(); calculateHeartBeatsPerMileGymBike();"></td></tr>
+        <tr><td>Active Calories</td><td><input type="number" name="active_calories" id="active_calories-gym-bike" min="0" oninput="calculateCaloriesPerMinuteGymBike(); calculateCaloriesPerMileGymBike();"></td></tr>
+        <tr><td>Avg HR</td><td><input type="number" name="avg_heart_rate" id="avg_heart_rate-gym-bike" min="0" oninput="calculateTotalHeartBeatsGymBike(); calculateHeartBeatsPerMileGymBike();"></td></tr>
+        <tr><td>Max HR</td><td><input type="number" name="max_heart_rate" id="max_heart_rate-gym-bike" min="0"></td></tr>
+        <tr><td>Avg Cadence</td><td><input type="number" name="avg_cadence" id="avg_cadence-gym-bike" min="0"></td></tr>
+        <tr><td>Avg Power (watts)</td><td><input type="number" name="avg_power" id="avg_power-gym-bike" min="0"></td></tr>
+        <tr><td>Decimal Duration</td><td><span id="decimal-value-gym-bike"></span></td></tr>
+        <tr><td>Miles Per Hour</td><td><span id="mph-value-gym-bike"></span></td></tr>
+        <tr><td>Minutes Per Mile</td><td><span id="mpm-value-gym-bike"></span></td></tr>
+        <tr><td>Calories Per Minute</td><td><span id="cpm-value-gym-bike"></span></td></tr>
+        <tr><td>Calories Per Mile</td><td><span id="cpm-mile-value-gym-bike"></span></td></tr>
+        <tr><td>Total Heart Beats</td><td><span id="thb-value-gym-bike"></span></td></tr>
+        <tr><td>Heart Beats Per Mile</td><td><span id="hbpm-value-gym-bike"></span></td></tr>
+      </tbody>
+
       <!-- Rowing fields -->
       <tbody class="field-group" id="fields-rowing">
         <tr><td>Duration (hh:mm:ss)</td><td><input type="text" name="duration" id="duration-rowing" placeholder="00:20:05" pattern="\d{2}:\d{2}:\d{2}" oninput="updateDecimalRowing()"></td></tr>
@@ -90,11 +108,11 @@
         <tr><td>Duration (hh:mm:ss)</td><td><input type="text" name="duration" id="duration-stair-stepper" placeholder="00:20:05" pattern="\d{2}:\d{2}:\d{2}" oninput="updateDecimalStairStepper()"></td></tr>
         <tr><td>Miles</td><td><input type="number" name="miles" id="miles-stair-stepper" step="0.01" min="0" oninput="calculateMPHStairStepper(); calculateCaloriesPerMileStairStepper(); calculateMinutesPerMileStairStepper(); calculateHeartBeatsPerMileStairStepper();"></td></tr>
         <tr><td>Active Calories</td><td><input type="number" name="active_calories" id="active_calories-stair-stepper" min="0" oninput="calculateCaloriesPerMinuteStairStepper(); calculateCaloriesPerMileStairStepper();"></td></tr>
-        <tr><td>Avg HR</td><td><input type="number" name="avg_heart_rate" id="avg_heart_rate-stair-stepper" min="0" oninput="calculateTotalHeartBeatsStairStepper(); calculateHeartBeatsPerMileStairStepper();"></td></tr>
+        <tr><td>Avg HR</td><td><input type="number" name="avg_heart_rate" id="avg_heart_rate-stair-stepper" min="0" oninput="calculateTotalHeartBeatsStairStepper(); calculateHeartBeatsPerMileStairStepper(); calculateHeartBeatsPerFlightStairStepper();"></td></tr>
         <tr><td>Max HR</td><td><input type="number" name="max_heart_rate" id="max_heart_rate-stair-stepper" min="0"></td></tr>
         <tr><td>Avg Cadence</td><td><input type="number" name="avg_cadence" id="avg_cadence-stair-stepper" min="0"></td></tr>
         <tr><td>Elevation Gain</td><td><input type="number" name="elevation_gain" id="elevation_gain-stair-stepper" min="0"></td></tr>
-        <tr><td>Flights</td><td><input type="number" name="flights" id="flights-stair-stepper" min="0"></td></tr>
+        <tr><td>Flights</td><td><input type="number" name="flights" id="flights-stair-stepper" min="0" oninput="calculateHeartBeatsPerFlightStairStepper(); calculateSecondsPerFlightStairStepper();"></td></tr>
         <tr><td>Decimal Duration</td><td><span id="decimal-value-stair-stepper"></span></td></tr>
         <tr><td>Miles Per Hour</td><td><span id="mph-value-stair-stepper"></span></td></tr>
         <tr><td>Minutes Per Mile</td><td><span id="mpm-value-stair-stepper"></span></td></tr>
@@ -102,6 +120,8 @@
         <tr><td>Calories Per Mile</td><td><span id="cpm-mile-value-stair-stepper"></span></td></tr>
         <tr><td>Total Heart Beats</td><td><span id="thb-value-stair-stepper"></span></td></tr>
         <tr><td>Heart Beats Per Mile</td><td><span id="hbpm-value-stair-stepper"></span></td></tr>
+        <tr><td>Beats Per Flight</td><td><span id="hbpf-value-stair-stepper"></span></td></tr>
+        <tr><td>Seconds Per Flight</td><td><span id="spf-value-stair-stepper"></span></td></tr>
       </tbody>
 
       <!-- Outdoor Walk fields -->
@@ -184,6 +204,7 @@
         <tr><td>Active Calories</td><td><input type="number" name="active_calories" id="active_calories-outdoor-cycle" min="0" oninput="calculateCaloriesPerMinuteOutdoorCycle(); calculateCaloriesPerMileOutdoorCycle();"></td></tr>
         <tr><td>Avg HR</td><td><input type="number" name="avg_heart_rate" id="avg_heart_rate-outdoor-cycle" min="0" oninput="calculateTotalHeartBeatsOutdoorCycle(); calculateHeartBeatsPerMileOutdoorCycle();"></td></tr>
         <tr><td>Max HR</td><td><input type="number" name="max_heart_rate" id="max_heart_rate-outdoor-cycle" min="0"></td></tr>
+        <tr><td>Elevation Gain</td><td><input type="number" name="elevation_gain" id="elevation_gain-outdoor-cycle" min="0"></td></tr>
         <tr><td>Decimal Duration</td><td><span id="decimal-value-outdoor-cycle"></span></td></tr>
         <tr><td>Miles Per Hour</td><td><span id="mph-value-outdoor-cycle"></span></td></tr>
         <tr><td>Minutes Per Mile</td><td><span id="mpm-value-outdoor-cycle"></span></td></tr>
@@ -210,6 +231,25 @@
         <tr><td>Calories Per Mile</td><td><span id="cpm-mile-value-peleton"></span></td></tr>
         <tr><td>Total Heart Beats</td><td><span id="thb-value-peleton"></span></td></tr>
         <tr><td>Heart Beats Per Mile</td><td><span id="hbpm-value-peleton"></span></td></tr>
+      </tbody>
+
+      <!-- Gym Bike Blue fields (same metrics as Peleton) -->
+      <tbody class="field-group" id="fields-gym-bike-blue">
+        <tr><td>Duration (hh:mm:ss)</td><td><input type="text" name="duration" id="duration-gym-bike-blue" placeholder="00:20:05" pattern="\d{2}:\d{2}:\d{2}" oninput="updateDecimalGymBikeBlue()"></td></tr>
+        <tr><td>Miles</td><td><input type="number" name="miles" id="miles-gym-bike-blue" step="0.01" min="0" oninput="calculateMPHGymBikeBlue(); calculateCaloriesPerMileGymBikeBlue(); calculateMinutesPerMileGymBikeBlue(); calculateHeartBeatsPerMileGymBikeBlue();"></td></tr>
+        <tr><td>Active Calories</td><td><input type="number" name="active_calories" id="active_calories-gym-bike-blue" min="0" oninput="calculateCaloriesPerMinuteGymBikeBlue(); calculateCaloriesPerMileGymBikeBlue();"></td></tr>
+        <tr><td>Avg HR</td><td><input type="number" name="avg_heart_rate" id="avg_heart_rate-gym-bike-blue" min="0" oninput="calculateTotalHeartBeatsGymBikeBlue(); calculateHeartBeatsPerMileGymBikeBlue();"></td></tr>
+        <tr><td>Max HR</td><td><input type="number" name="max_heart_rate" id="max_heart_rate-gym-bike-blue" min="0"></td></tr>
+        <tr><td>Avg Cadence</td><td><input type="number" name="avg_cadence" id="avg_cadence-gym-bike-blue" min="0"></td></tr>
+        <tr><td>Avg Output (watts)</td><td><input type="number" name="peleton_output" id="peleton_output-gym-bike-blue" min="0"></td></tr>
+        <tr><td>Resistance</td><td><input type="number" name="peleton_resistance" id="peleton_resistance-gym-bike-blue" min="0"></td></tr>
+        <tr><td>Decimal Duration</td><td><span id="decimal-value-gym-bike-blue"></span></td></tr>
+        <tr><td>Miles Per Hour</td><td><span id="mph-value-gym-bike-blue"></span></td></tr>
+        <tr><td>Minutes Per Mile</td><td><span id="mpm-value-gym-bike-blue"></span></td></tr>
+        <tr><td>Calories Per Minute</td><td><span id="cpm-value-gym-bike-blue"></span></td></tr>
+        <tr><td>Calories Per Mile</td><td><span id="cpm-mile-value-gym-bike-blue"></span></td></tr>
+        <tr><td>Total Heart Beats</td><td><span id="thb-value-gym-bike-blue"></span></td></tr>
+        <tr><td>Heart Beats Per Mile</td><td><span id="hbpm-value-gym-bike-blue"></span></td></tr>
       </tbody>
 
       <tbody>
@@ -593,7 +633,7 @@
       if (!durationInput || !valueSpan) return;
       const match = durationInput.value.trim().match(/^(\d{2}):(\d{2}):(\d{2})$/);
       if (match) { valueSpan.textContent = (parseInt(match[1],10)*60+parseInt(match[2],10)+parseInt(match[3],10)/60).toFixed(2); } else { valueSpan.textContent = ''; }
-      calculateMPHStairStepper(); calculateCaloriesPerMinuteStairStepper(); calculateTotalHeartBeatsStairStepper(); calculateMinutesPerMileStairStepper(); calculateHeartBeatsPerMileStairStepper();
+      calculateMPHStairStepper(); calculateCaloriesPerMinuteStairStepper(); calculateTotalHeartBeatsStairStepper(); calculateMinutesPerMileStairStepper(); calculateHeartBeatsPerMileStairStepper(); calculateHeartBeatsPerFlightStairStepper(); calculateSecondsPerFlightStairStepper();
     }
     function calculateMPHStairStepper() {
       const mi = parseFloat(document.getElementById('miles-stair-stepper')?.value);
@@ -637,6 +677,21 @@
       const span = document.getElementById('hbpm-value-stair-stepper');
       if (!span) return;
       if (!isNaN(hr) && hr > 0 && match && !isNaN(mi) && mi > 0) { const d = parseInt(match[1],10)*60+parseInt(match[2],10)+parseInt(match[3],10)/60; span.textContent = Math.round((hr*d)/mi); } else { span.textContent = ''; }
+    }
+    function calculateHeartBeatsPerFlightStairStepper() {
+      const hr = parseFloat(document.getElementById('avg_heart_rate-stair-stepper')?.value);
+      const match = document.getElementById('duration-stair-stepper')?.value.trim().match(/^(\d{2}):(\d{2}):(\d{2})$/);
+      const fl = parseFloat(document.getElementById('flights-stair-stepper')?.value);
+      const span = document.getElementById('hbpf-value-stair-stepper');
+      if (!span) return;
+      if (!isNaN(hr) && hr > 0 && match && !isNaN(fl) && fl > 0) { const d = parseInt(match[1],10)*60+parseInt(match[2],10)+parseInt(match[3],10)/60; span.textContent = Math.round((hr*d)/fl); } else { span.textContent = ''; }
+    }
+    function calculateSecondsPerFlightStairStepper() {
+      const match = document.getElementById('duration-stair-stepper')?.value.trim().match(/^(\d{2}):(\d{2}):(\d{2})$/);
+      const fl = parseFloat(document.getElementById('flights-stair-stepper')?.value);
+      const span = document.getElementById('spf-value-stair-stepper');
+      if (!span) return;
+      if (match && !isNaN(fl) && fl > 0) { const d = parseInt(match[1],10)*60+parseInt(match[2],10)+parseInt(match[3],10)/60; const totalSeconds = d * 60; span.textContent = (totalSeconds/fl).toFixed(1); } else { span.textContent = ''; }
     }
 
     function updateDecimalOutdoorWalk() {
@@ -998,6 +1053,56 @@
       if (!isNaN(hr) && hr > 0 && match && !isNaN(mi) && mi > 0) { const d = parseInt(match[1],10)*60+parseInt(match[2],10)+parseInt(match[3],10)/60; span.textContent = Math.round((hr*d)/mi); } else { span.textContent = ''; }
     }
 
+    function updateDecimalGymBike() {
+      const match = document.getElementById('duration-gym-bike')?.value.trim().match(/^(\d{2}):(\d{2}):(\d{2})$/);
+      const span = document.getElementById('decimal-value-gym-bike');
+      if (span) span.textContent = match ? (parseInt(match[1],10)*60+parseInt(match[2],10)+parseInt(match[3],10)/60).toFixed(2) : '';
+      calculateMPHGymBike(); calculateCaloriesPerMinuteGymBike(); calculateTotalHeartBeatsGymBike(); calculateMinutesPerMileGymBike(); calculateHeartBeatsPerMileGymBike();
+    }
+    function calculateMPHGymBike() {
+      const mi = parseFloat(document.getElementById('miles-gym-bike')?.value);
+      const match = document.getElementById('duration-gym-bike')?.value.trim().match(/^(\d{2}):(\d{2}):(\d{2})$/);
+      const span = document.getElementById('mph-value-gym-bike');
+      if (!span) return;
+      if (!isNaN(mi) && mi > 0 && match) { const d = parseInt(match[1],10)*60+parseInt(match[2],10)+parseInt(match[3],10)/60; span.textContent = (mi/(d/60)).toFixed(2); } else { span.textContent = ''; }
+    }
+    function calculateCaloriesPerMinuteGymBike() {
+      const cal = parseFloat(document.getElementById('active_calories-gym-bike')?.value);
+      const match = document.getElementById('duration-gym-bike')?.value.trim().match(/^(\d{2}):(\d{2}):(\d{2})$/);
+      const span = document.getElementById('cpm-value-gym-bike');
+      if (!span) return;
+      if (!isNaN(cal) && cal > 0 && match) { const d = parseInt(match[1],10)*60+parseInt(match[2],10)+parseInt(match[3],10)/60; span.textContent = (cal/d).toFixed(2); } else { span.textContent = ''; }
+    }
+    function calculateCaloriesPerMileGymBike() {
+      const cal = parseFloat(document.getElementById('active_calories-gym-bike')?.value);
+      const mi = parseFloat(document.getElementById('miles-gym-bike')?.value);
+      const span = document.getElementById('cpm-mile-value-gym-bike');
+      if (!span) return;
+      if (!isNaN(cal) && cal > 0 && !isNaN(mi) && mi > 0) { span.textContent = (cal/mi).toFixed(2); } else { span.textContent = ''; }
+    }
+    function calculateTotalHeartBeatsGymBike() {
+      const hr = parseFloat(document.getElementById('avg_heart_rate-gym-bike')?.value);
+      const match = document.getElementById('duration-gym-bike')?.value.trim().match(/^(\d{2}):(\d{2}):(\d{2})$/);
+      const span = document.getElementById('thb-value-gym-bike');
+      if (!span) return;
+      if (!isNaN(hr) && hr > 0 && match) { const d = parseInt(match[1],10)*60+parseInt(match[2],10)+parseInt(match[3],10)/60; span.textContent = Math.round(hr*d); } else { span.textContent = ''; }
+    }
+    function calculateMinutesPerMileGymBike() {
+      const match = document.getElementById('duration-gym-bike')?.value.trim().match(/^(\d{2}):(\d{2}):(\d{2})$/);
+      const mi = parseFloat(document.getElementById('miles-gym-bike')?.value);
+      const span = document.getElementById('mpm-value-gym-bike');
+      if (!span) return;
+      if (match && !isNaN(mi) && mi > 0) { const d = parseInt(match[1],10)*60+parseInt(match[2],10)+parseInt(match[3],10)/60; const mpm = d/mi; const mins = Math.floor(mpm), secs = Math.round((mpm-mins)*60); span.textContent = String(mins).padStart(2,'0')+':'+String(secs).padStart(2,'0'); } else { span.textContent = ''; }
+    }
+    function calculateHeartBeatsPerMileGymBike() {
+      const hr = parseFloat(document.getElementById('avg_heart_rate-gym-bike')?.value);
+      const match = document.getElementById('duration-gym-bike')?.value.trim().match(/^(\d{2}):(\d{2}):(\d{2})$/);
+      const mi = parseFloat(document.getElementById('miles-gym-bike')?.value);
+      const span = document.getElementById('hbpm-value-gym-bike');
+      if (!span) return;
+      if (!isNaN(hr) && hr > 0 && match && !isNaN(mi) && mi > 0) { const d = parseInt(match[1],10)*60+parseInt(match[2],10)+parseInt(match[3],10)/60; span.textContent = Math.round((hr*d)/mi); } else { span.textContent = ''; }
+    }
+
     function updateDecimalPeleton() {
       const match = document.getElementById('duration-peleton')?.value.trim().match(/^(\d{2}):(\d{2}):(\d{2})$/);
       const span = document.getElementById('decimal-value-peleton');
@@ -1044,6 +1149,56 @@
       const match = document.getElementById('duration-peleton')?.value.trim().match(/^(\d{2}):(\d{2}):(\d{2})$/);
       const mi = parseFloat(document.getElementById('miles-peleton')?.value);
       const span = document.getElementById('hbpm-value-peleton');
+      if (!span) return;
+      if (!isNaN(hr) && hr > 0 && match && !isNaN(mi) && mi > 0) { const d = parseInt(match[1],10)*60+parseInt(match[2],10)+parseInt(match[3],10)/60; span.textContent = Math.round((hr*d)/mi); } else { span.textContent = ''; }
+    }
+
+    function updateDecimalGymBikeBlue() {
+      const match = document.getElementById('duration-gym-bike-blue')?.value.trim().match(/^(\d{2}):(\d{2}):(\d{2})$/);
+      const span = document.getElementById('decimal-value-gym-bike-blue');
+      if (span) span.textContent = match ? (parseInt(match[1],10)*60+parseInt(match[2],10)+parseInt(match[3],10)/60).toFixed(2) : '';
+      calculateMPHGymBikeBlue(); calculateCaloriesPerMinuteGymBikeBlue(); calculateTotalHeartBeatsGymBikeBlue(); calculateMinutesPerMileGymBikeBlue(); calculateHeartBeatsPerMileGymBikeBlue();
+    }
+    function calculateMPHGymBikeBlue() {
+      const mi = parseFloat(document.getElementById('miles-gym-bike-blue')?.value);
+      const match = document.getElementById('duration-gym-bike-blue')?.value.trim().match(/^(\d{2}):(\d{2}):(\d{2})$/);
+      const span = document.getElementById('mph-value-gym-bike-blue');
+      if (!span) return;
+      if (!isNaN(mi) && mi > 0 && match) { const d = parseInt(match[1],10)*60+parseInt(match[2],10)+parseInt(match[3],10)/60; span.textContent = (mi/(d/60)).toFixed(2); } else { span.textContent = ''; }
+    }
+    function calculateCaloriesPerMinuteGymBikeBlue() {
+      const cal = parseFloat(document.getElementById('active_calories-gym-bike-blue')?.value);
+      const match = document.getElementById('duration-gym-bike-blue')?.value.trim().match(/^(\d{2}):(\d{2}):(\d{2})$/);
+      const span = document.getElementById('cpm-value-gym-bike-blue');
+      if (!span) return;
+      if (!isNaN(cal) && cal > 0 && match) { const d = parseInt(match[1],10)*60+parseInt(match[2],10)+parseInt(match[3],10)/60; span.textContent = (cal/d).toFixed(2); } else { span.textContent = ''; }
+    }
+    function calculateCaloriesPerMileGymBikeBlue() {
+      const cal = parseFloat(document.getElementById('active_calories-gym-bike-blue')?.value);
+      const mi = parseFloat(document.getElementById('miles-gym-bike-blue')?.value);
+      const span = document.getElementById('cpm-mile-value-gym-bike-blue');
+      if (!span) return;
+      if (!isNaN(cal) && cal > 0 && !isNaN(mi) && mi > 0) { span.textContent = (cal/mi).toFixed(2); } else { span.textContent = ''; }
+    }
+    function calculateTotalHeartBeatsGymBikeBlue() {
+      const hr = parseFloat(document.getElementById('avg_heart_rate-gym-bike-blue')?.value);
+      const match = document.getElementById('duration-gym-bike-blue')?.value.trim().match(/^(\d{2}):(\d{2}):(\d{2})$/);
+      const span = document.getElementById('thb-value-gym-bike-blue');
+      if (!span) return;
+      if (!isNaN(hr) && hr > 0 && match) { const d = parseInt(match[1],10)*60+parseInt(match[2],10)+parseInt(match[3],10)/60; span.textContent = Math.round(hr*d); } else { span.textContent = ''; }
+    }
+    function calculateMinutesPerMileGymBikeBlue() {
+      const match = document.getElementById('duration-gym-bike-blue')?.value.trim().match(/^(\d{2}):(\d{2}):(\d{2})$/);
+      const mi = parseFloat(document.getElementById('miles-gym-bike-blue')?.value);
+      const span = document.getElementById('mpm-value-gym-bike-blue');
+      if (!span) return;
+      if (match && !isNaN(mi) && mi > 0) { const d = parseInt(match[1],10)*60+parseInt(match[2],10)+parseInt(match[3],10)/60; const mpm = d/mi; const mins = Math.floor(mpm), secs = Math.round((mpm-mins)*60); span.textContent = String(mins).padStart(2,'0')+':'+String(secs).padStart(2,'0'); } else { span.textContent = ''; }
+    }
+    function calculateHeartBeatsPerMileGymBikeBlue() {
+      const hr = parseFloat(document.getElementById('avg_heart_rate-gym-bike-blue')?.value);
+      const match = document.getElementById('duration-gym-bike-blue')?.value.trim().match(/^(\d{2}):(\d{2}):(\d{2})$/);
+      const mi = parseFloat(document.getElementById('miles-gym-bike-blue')?.value);
+      const span = document.getElementById('hbpm-value-gym-bike-blue');
       if (!span) return;
       if (!isNaN(hr) && hr > 0 && match && !isNaN(mi) && mi > 0) { const d = parseInt(match[1],10)*60+parseInt(match[2],10)+parseInt(match[3],10)/60; span.textContent = Math.round((hr*d)/mi); } else { span.textContent = ''; }
     }

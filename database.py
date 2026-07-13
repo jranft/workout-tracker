@@ -34,6 +34,9 @@ def init_db():
             calories_per_mile REAL,
             total_heart_beats INTEGER,
             heart_beats_per_mile INTEGER,
+            heart_beats_per_flight INTEGER,
+            total_seconds REAL,
+            seconds_per_flight REAL,
             vo2_max REAL,
             peleton_output INTEGER,
             peleton_resistance INTEGER,
@@ -59,7 +62,9 @@ def init_db():
             raise
     for col, typ in [
         ("meters", "INTEGER"), ("elevation_gain", "INTEGER"), ("flights", "INTEGER"), ("mph", "REAL"), ("minutes_per_mile", "REAL"), ("calories_per_minute", "REAL"),
-        ("calories_per_mile", "REAL"), ("total_heart_beats", "INTEGER"), ("heart_beats_per_mile", "INTEGER"),
+        ("calories_per_mile", "REAL"), ("total_heart_beats", "INTEGER"), ("heart_beats_per_mile", "INTEGER"), ("heart_beats_per_flight", "INTEGER"),
+        ("total_seconds", "REAL"),
+        ("seconds_per_flight", "REAL"),
         ("vo2_max", "REAL"),
         ("peleton_output", "INTEGER"),
         ("peleton_resistance", "INTEGER"),

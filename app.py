@@ -45,7 +45,7 @@ def format_date(date_str):
         return ''
     try:
         dt = datetime.strptime(date_str, '%Y-%m-%d')
-        return dt.strftime('%B %d, %Y')
+        return dt.strftime('%b %-d %y')
     except (ValueError, TypeError):
         return date_str
 
@@ -65,19 +65,24 @@ def parse_duration(s):
     except (ValueError, AttributeError):
         return None
 
-def calc_derived(decimal_duration, miles, active_calories, avg_heart_rate):
-    d, m, c, hr = decimal_duration, miles, active_calories, avg_heart_rate
+def calc_derived(decimal_duration, miles, active_calories, avg_heart_rate, flights=None):
+    d, m, c, hr, fl = decimal_duration, miles, active_calories, avg_heart_rate, flights
     mph = round(m / (d / 60), 4) if m and d else None
     minutes_per_mile = round(d / m, 4) if m and d else None
     calories_per_minute = round(c / d, 4) if c and d else None
     calories_per_mile = round(c / m, 4) if c and m else None
     total_heart_beats = round(hr * d) if hr and d else None
     heart_beats_per_mile = round((hr * d) / m) if hr and d and m else None
-    return mph, minutes_per_mile, calories_per_minute, calories_per_mile, total_heart_beats, heart_beats_per_mile
+    heart_beats_per_flight = round(total_heart_beats / fl) if total_heart_beats and fl else None
+    total_seconds = d * 60 if d else None
+    seconds_per_flight = round(total_seconds / fl, 1) if total_seconds and fl else None
+    return mph, minutes_per_mile, calories_per_minute, calories_per_mile, total_heart_beats, heart_beats_per_mile, heart_beats_per_flight, total_seconds, seconds_per_flight
 
 WORKOUT_TYPES = [
     "Air Bike",
     "Elliptical",
+    "Gym Bike",
+    "Gym Bike Blue",
     "Indoor Cycle",
     "Outdoor Cycle",
     "Outdoor Run",
@@ -161,8 +166,8 @@ def log_workout():
 
         duration = data.get("duration") or None
         decimal_duration = parse_duration(duration) if duration else None
-        mph, minutes_per_mile, calories_per_minute, calories_per_mile, total_heart_beats, heart_beats_per_mile = \
-            calc_derived(decimal_duration, miles, active_calories, avg_heart_rate)
+        mph, minutes_per_mile, calories_per_minute, calories_per_mile, total_heart_beats, heart_beats_per_mile, heart_beats_per_flight, total_seconds, seconds_per_flight = \
+            calc_derived(decimal_duration, miles, active_calories, avg_heart_rate, flights)
 
         conn.execute("""
             INSERT INTO workouts
@@ -170,8 +175,8 @@ def log_workout():
                  meters, elevation_gain, flights, miles, active_calories, avg_heart_rate, max_heart_rate, avg_cadence,
                  vo2_max, peleton_output, peleton_resistance, avg_power,
                  mph, minutes_per_mile, calories_per_minute, calories_per_mile,
-                 total_heart_beats, heart_beats_per_mile)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                 total_heart_beats, heart_beats_per_mile, heart_beats_per_flight, total_seconds, seconds_per_flight)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         """, (
             workout_type, workout_date,
             data.get("start_time") or None,
@@ -180,7 +185,7 @@ def log_workout():
             meters, elevation_gain, flights, miles, active_calories, avg_heart_rate, max_heart_rate, avg_cadence,
             vo2_max, peleton_output, peleton_resistance, avg_power,
             mph, minutes_per_mile, calories_per_minute, calories_per_mile,
-            total_heart_beats, heart_beats_per_mile,
+            total_heart_beats, heart_beats_per_mile, heart_beats_per_flight, total_seconds, seconds_per_flight,
         ))
         conn.commit()
     finally:
@@ -226,8 +231,8 @@ def update_workout(workout_id):
 
         duration = data.get("duration") or None
         decimal_duration = parse_duration(duration) if duration else None
-        mph, minutes_per_mile, calories_per_minute, calories_per_mile, total_heart_beats, heart_beats_per_mile = \
-            calc_derived(decimal_duration, miles, active_calories, avg_heart_rate)
+        mph, minutes_per_mile, calories_per_minute, calories_per_mile, total_heart_beats, heart_beats_per_mile, heart_beats_per_flight, total_seconds, seconds_per_flight = \
+            calc_derived(decimal_duration, miles, active_calories, avg_heart_rate, flights)
 
         conn.execute("""
             UPDATE workouts SET
@@ -236,7 +241,7 @@ def update_workout(workout_id):
                 miles=?, active_calories=?, avg_heart_rate=?, max_heart_rate=?, avg_cadence=?,
                 vo2_max=?, peleton_output=?, peleton_resistance=?, avg_power=?,
                 mph=?, minutes_per_mile=?, calories_per_minute=?, calories_per_mile=?,
-                total_heart_beats=?, heart_beats_per_mile=?
+                total_heart_beats=?, heart_beats_per_mile=?, heart_beats_per_flight=?, total_seconds=?, seconds_per_flight=?
             WHERE id=?
         """, (
             workout_type, workout_date,
@@ -246,7 +251,7 @@ def update_workout(workout_id):
             meters, elevation_gain, flights, miles, active_calories, avg_heart_rate, max_heart_rate, avg_cadence,
             vo2_max, peleton_output, peleton_resistance, avg_power,
             mph, minutes_per_mile, calories_per_minute, calories_per_mile,
-            total_heart_beats, heart_beats_per_mile,
+            total_heart_beats, heart_beats_per_mile, heart_beats_per_flight, total_seconds, seconds_per_flight,
             workout_id,
         ))
         conn.commit()

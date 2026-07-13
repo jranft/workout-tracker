@@ -6,25 +6,25 @@
   <meta name="color-scheme" content="light">
   <title>Workout Tracker</title>
   <style>
-    body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+    body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 11px; }
     .table-scroll { overflow: auto; max-height: 80vh; }
     table { border-collapse: collapse; }
-    th, td { border: 1px solid black; padding: 4px 8px; white-space: nowrap; }
+    th, td { border: 1px solid black; padding: 4px 8px; white-space: nowrap; font-size: 10px; }
     th { position: sticky; top: 0; background: white; z-index: 1; }
     th:nth-child(1), th:nth-child(2) { z-index: 3; }
     th:nth-child(1), td:nth-child(1) { position: sticky; left: 0; background: white; z-index: 2; }
     th:nth-child(2), td:nth-child(2) { position: sticky; background: white; z-index: 2; }
-    .filter-container { margin: 12px 0; display: flex; gap: 8px; align-items: center; }
+    .filter-container { margin: 10px 0; display: flex; gap: 8px; align-items: center; }
     .filter-dropdown { position: relative; display: inline-block; }
-    .filter-btn { padding: 8px 12px; background: #f0f0f0; border: 1px solid #ccc; border-radius: 4px; cursor: pointer; font-size: 14px; }
+    .filter-btn { padding: 8px 10px; background: #f0f0f0; border: 1px solid #ccc; border-radius: 4px; cursor: pointer; font-size: 10px; }
     .filter-btn:hover { background: #e0e0e0; }
     .filter-menu { display: none; position: absolute; top: 100%; left: 0; background: white; border: 1px solid #ccc; border-radius: 4px; min-width: 200px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); z-index: 10; }
     .filter-menu.active { display: block; }
-    .filter-menu label { display: block; padding: 8px 12px; cursor: pointer; user-select: none; }
+    .filter-menu label { display: block; padding: 8px 10px; cursor: pointer; user-select: none; }
     .filter-menu label:hover { background: #f5f5f5; }
     .filter-menu input[type="checkbox"] { margin-right: 8px; cursor: pointer; }
-    .filter-actions { display: flex; gap: 6px; padding: 8px 12px; border-top: 1px solid #eee; }
-    .filter-actions button { padding: 6px 12px; font-size: 12px; border: 1px solid #ccc; border-radius: 3px; cursor: pointer; }
+    .filter-actions { display: flex; gap: 6px; padding: 8px 10px; border-top: 1px solid #eee; }
+    .filter-actions button { padding: 6px 10px; font-size: 10px; border: 1px solid #ccc; border-radius: 3px; cursor: pointer; }
     .filter-actions .apply-btn { background: #2563eb; color: white; border-color: #2563eb; }
     .filter-actions .apply-btn:hover { background: #1d4ed8; }
     .filter-actions .clear-btn { background: white; }
@@ -64,7 +64,7 @@
   <div class="table-scroll">
   <table id="workout-table">
     <thead>
-      <tr>
+      <tr style="text-align:center">
         <th data-col="0">Type<span class="sort-arrow"></span></th>
         <th data-col="1" class="sorted-desc">Date<span class="sort-arrow"></span></th>
         <th data-col="2">Start<span class="sort-arrow"></span></th>
@@ -72,21 +72,23 @@
         <th data-col="4">Duration<span class="sort-arrow"></span></th>
         <th data-col="5">Miles<span class="sort-arrow"></span></th>
         <th data-col="6">Calories<span class="sort-arrow"></span></th>
-        <th data-col="7">Avg HR<span class="sort-arrow"></span></th>
-        <th data-col="8">Max HR<span class="sort-arrow"></span></th>
-        <th data-col="9">Avg Cadence<span class="sort-arrow"></span></th>
-        <th data-col="10">Avg Power<span class="sort-arrow"></span></th>
+        <th data-col="7" style="text-align:center">Avg<br>HR<span class="sort-arrow"></span></th>
+        <th data-col="8" style="text-align:center">Max<br>HR<span class="sort-arrow"></span></th>
+        <th data-col="9">Avg<br>Cadence<span class="sort-arrow"></span></th>
+        <th data-col="10">Avg<br>Power<span class="sort-arrow"></span></th>
         <th data-col="11">Meters<span class="sort-arrow"></span></th>
         <th data-col="12">Elevation<span class="sort-arrow"></span></th>
         <th data-col="13">Flights<span class="sort-arrow"></span></th>
-        <th data-col="14">VO2 Max<span class="sort-arrow"></span></th>
-        <th data-col="15">Dec Duration<span class="sort-arrow"></span></th>
+        <th data-col="14">VO2<br>Max<span class="sort-arrow"></span></th>
+        <th data-col="15">Dec<br>Duration<span class="sort-arrow"></span></th>
         <th data-col="16">MPH<span class="sort-arrow"></span></th>
-        <th data-col="17">Min/Mile<span class="sort-arrow"></span></th>
-        <th data-col="18">Cal/Min<span class="sort-arrow"></span></th>
-        <th data-col="19">Cal/Mile<span class="sort-arrow"></span></th>
-        <th data-col="20">Total Beats<span class="sort-arrow"></span></th>
-        <th data-col="21">Beats/Mile<span class="sort-arrow"></span></th>
+        <th data-col="17">Min/<br>Mile<span class="sort-arrow"></span></th>
+        <th data-col="18">Cal/<br>Min<span class="sort-arrow"></span></th>
+        <th data-col="19">Cal/<br>Mile<span class="sort-arrow"></span></th>
+        <th data-col="20">Total<br>Beats<span class="sort-arrow"></span></th>
+        <th data-col="21">Beats/<br>Mile<span class="sort-arrow"></span></th>
+        <th data-col="22">Beats/<br>Flight<span class="sort-arrow"></span></th>
+        <th data-col="23">Seconds/<br>Flight<span class="sort-arrow"></span></th>
       </tr>
     </thead>
     <tbody>
@@ -96,28 +98,30 @@
       {% set c = w.active_calories %}
       {% set hr = w.avg_heart_rate %}
       <tr style="cursor:pointer;" onclick="location.href='/edit/{{ w.id }}'">
-        <td>{{ w.workout_type }}</td>
-        <td data-sort="{{ w.workout_date }}">{{ w.workout_date | format_date }}</td>
-        <td>{{ w.start_time | format_time }}</td>
-        <td>{{ w.end_time | format_time }}</td>
-        <td>{{ w.duration or '' }}</td>
-        <td>{{ m | dec }}</td>
-        <td>{{ c if c is not none else '' }}</td>
-        <td>{{ hr if hr is not none else '' }}</td>
-        <td>{{ w.max_heart_rate if w.max_heart_rate is not none else '' }}</td>
-        <td>{{ w.avg_cadence if w.avg_cadence is not none else '' }}</td>
-        <td>{{ w.avg_power if w.avg_power is not none else '' }}</td>
-        <td>{{ w.meters if w.meters is not none else '' }}</td>
-        <td>{{ w.elevation_gain if w.elevation_gain is not none else '' }}</td>
-        <td>{{ w.flights if w.flights is not none else '' }}</td>
-        <td>{{ w.vo2_max | one_dec }}</td>
-        <td>{{ d | dec }}</td>
-        <td>{{ w.mph | dec }}</td>
-        <td>{{ w.minutes_per_mile | pace }}</td>
-        <td>{{ w.calories_per_minute | dec }}</td>
-        <td>{{ w.calories_per_mile | dec }}</td>
-        <td>{{ w.total_heart_beats if w.total_heart_beats is not none else '' }}</td>
-        <td>{{ w.heart_beats_per_mile if w.heart_beats_per_mile is not none else '' }}</td>
+        <td style="text-align:center">{{ w.workout_type }}</td>
+        <td style="text-align:left"data-sort="{{ w.workout_date }}">{{ w.workout_date | format_date }}</td>
+        <td style="text-align:right">{{ w.start_time | format_time }}</td>
+        <td style="text-align:right">{{ w.end_time | format_time }}</td>
+        <td style="text-align:right">{{ w.duration or '' }}</td>
+        <td style="text-align:right">{{ m | dec }}</td>
+        <td style="text-align:right">{{ c if c is not none else '' }}</td>
+        <td style="text-align:right">{{ hr if hr is not none else '' }}</td>
+        <td style="text-align:right">{{ w.max_heart_rate if w.max_heart_rate is not none else '' }}</td>
+        <td style="text-align:right">{{ w.avg_cadence if w.avg_cadence is not none else '' }}</td>
+        <td style="text-align:right">{{ w.avg_power if w.avg_power is not none else '' }}</td>
+        <td style="text-align:right">{{ w.meters if w.meters is not none else '' }}</td>
+        <td style="text-align:right">{{ w.elevation_gain if w.elevation_gain is not none else '' }}</td>
+        <td style="text-align:right">{{ w.flights if w.flights is not none else '' }}</td>
+        <td style="text-align:right">{{ w.vo2_max | one_dec }}</td>
+        <td style="text-align:right">{{ d | dec }}</td>
+        <td style="text-align:right">{{ w.mph | dec }}</td>
+        <td style="text-align:right">{{ w.minutes_per_mile | pace }}</td>
+        <td style="text-align:right">{{ w.calories_per_minute | dec }}</td>
+        <td style="text-align:right">{{ w.calories_per_mile | dec }}</td>
+        <td style="text-align:right">{{ w.total_heart_beats if w.total_heart_beats is not none else '' }}</td>
+        <td style="text-align:right">{{ w.heart_beats_per_mile if w.heart_beats_per_mile is not none else '' }}</td>
+        <td style="text-align:right">{{ w.heart_beats_per_flight if w.heart_beats_per_flight is not none else '' }}</td>
+        <td style="text-align:right">{{ w.seconds_per_flight | one_dec }}</td>
       </tr>
       {% endfor %}
     </tbody>
