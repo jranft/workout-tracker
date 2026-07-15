@@ -3,3 +3,6 @@ workouts.db
 __pycache__/
 *.pyc
 .claude/worktrees/
+.claude/.DS_Store
+.refine/.DS_Store
+.DS_Store
