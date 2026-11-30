@@ -2,6 +2,7 @@ import os
 from datetime import datetime
 from flask import Flask, render_template, request, redirect, url_for, flash
 from database import init_db, get_db
+from quick_entry import parse_workout_text
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY", "dev-secret-key")
@@ -110,6 +111,16 @@ def index():
 @app.route("/new", methods=["GET"])
 def new_workout():
     return render_template("index.html", workout_types=WORKOUT_TYPES)
+
+@app.route("/quick", methods=["POST"])
+def quick_entry():
+    """Parse free-form text and show it in the normal form for review. Saves nothing."""
+    text = request.form.get("text", "").strip()
+    if not text:
+        return redirect(url_for("new_workout"))
+    prefill, notes = parse_workout_text(text, WORKOUT_TYPES)
+    return render_template("index.html", workout_types=WORKOUT_TYPES,
+                           prefill=prefill, quick_text=text, quick_notes=notes)
 
 @app.route("/edit/<int:workout_id>", methods=["GET"])
 def edit_workout(workout_id):

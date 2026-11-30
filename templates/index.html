@@ -11,6 +11,11 @@
     .field-group.active { display: table-row-group; }
     td:first-child { text-align: right; font-weight: 500; padding-right: 10px; white-space: nowrap; }
     td { padding: 1px 0; vertical-align: middle; }
+    .quick-entry { margin: 0 0 12px; max-width: 520px; }
+    .quick-entry label { display: block; font-weight: 500; margin-bottom: 4px; }
+    .quick-entry textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: 11px; padding: 6px; }
+    .quick-entry button { margin-top: 4px; }
+    .quick-notes { margin: 6px 0 0; padding-left: 16px; color: #b45309; }
   </style>
 </head>
 <body>
@@ -24,6 +29,13 @@
       {% endfor %}
     {% endif %}
   {% endwith %}
+
+  <form method="POST" action="{{ url_for('quick_entry') }}" class="quick-entry">
+    <label for="quick-text">Quick entry: type the workout, then review the form below</label>
+    <textarea name="text" id="quick-text" rows="3" placeholder="peleton 01:14:27 625 active calories 116 avg hr 123 max hr November 29 5:15pm - 6:29pm 27.46 miles 60 cadence 213 output 63 resistance">{{ quick_text or '' }}</textarea>
+    <button type="submit">Fill in form</button>
+    <ul class="quick-notes" id="quick-notes">{% for n in quick_notes or [] %}<li>{{ n }}</li>{% endfor %}</ul>
+  </form>
 
   <form method="POST" action="/log">
     <table>
@@ -272,6 +284,33 @@
     document.getElementById('workout_date').valueAsDate = new Date();
     document.querySelectorAll('.field-group input').forEach(i => i.disabled = true);
 
+    // Values parsed from the quick-entry box (empty when the form is opened normally).
+    const PREFILL = {{ prefill|default({})|tojson }};
+    const COMMON_FIELDS = ['workout_type', 'workout_date', 'start_time', 'end_time'];
+
+    // Copy PREFILL into the active workout type's inputs, leaving anything the
+    // user already typed alone, then fire input events so the live calcs update.
+    function applyPrefill() {
+      const group = document.querySelector('.field-group.active');
+      if (!group) return;
+      const filled = [];
+      for (const [name, value] of Object.entries(PREFILL)) {
+        if (COMMON_FIELDS.includes(name)) continue;
+        const input = group.querySelector(`input[name="${name}"]`);
+        if (input && !input.value) { input.value = value; filled.push(input); }
+      }
+      filled.forEach(i => i.dispatchEvent(new Event('input', { bubbles: true })));
+      const missing = Object.keys(PREFILL).filter(n => !COMMON_FIELDS.includes(n) && !group.querySelector(`input[name="${n}"]`));
+      const notes = document.getElementById('quick-notes');
+      notes.querySelector('.not-on-form')?.remove();
+      if (missing.length) {
+        const li = document.createElement('li');
+        li.className = 'not-on-form';
+        li.textContent = `Not on the ${document.getElementById('workout_type').value} form, so not saved: ` + missing.join(', ').replace(/_/g, ' ');
+        notes.appendChild(li);
+      }
+    }
+
     function toSlug(s) {
       return s.toLowerCase().replace(/\s+/g, '-');
     }
@@ -287,8 +326,16 @@
         if (el) {
           el.classList.add('active');
           el.querySelectorAll('input').forEach(i => i.disabled = false);
+          applyPrefill();
         }
       }
+    }
+
+    if (Object.keys(PREFILL).length) {
+      for (const name of COMMON_FIELDS) {
+        if (PREFILL[name]) document.getElementById(name).value = PREFILL[name];
+      }
+      showFields();
     }
 
     function updateDecimal() {
