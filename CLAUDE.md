@@ -28,7 +28,7 @@ sqlite3 workouts.db "SELECT * FROM workouts ORDER BY id DESC LIMIT 5;"
 
 Set `SECRET_KEY` env var before any public deployment.
 
-**Desktop launcher (macOS):** `launcher/build.sh` builds `~/Desktop/Workout Tracker.app` for this checkout (creates `venv` if missing). Double-clicking it starts the app in the background on port **5055** (5000 is taken by AirPlay Receiver) and opens it in Chrome; log at `~/Library/Logs/workout-tracker.log`. The project path is baked in at build time, so re-run `build.sh` after moving the repo. `launch.sh` holds the logic; `launcher.applescript` is a wrapper so macOS can grant the app Documents-folder access.
+**Desktop launchers (macOS):** `launcher/build.sh` builds `Start Workout Tracker.app` and `Stop Workout Tracker.app` on `~/Desktop` for this checkout (creates `venv` if missing). Start runs the app in the background on port **5055** (5000 is taken by AirPlay Receiver) and opens it in Chrome; log at `~/Library/Logs/workout-tracker.log`. Stop kills whatever listens on 5055. The project path is baked in at build time, so re-run `build.sh` after moving the repo. `start.sh` / `stop.sh` hold the logic (copied into each app as `Resources/run.sh`); `launcher.applescript` is a shared wrapper so macOS can grant Documents-folder access and show the script's output as a brief message.
 
 ## Architecture
 

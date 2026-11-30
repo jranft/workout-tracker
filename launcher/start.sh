@@ -1,6 +1,6 @@
 #!/bin/bash
 # Starts the Workout Tracker Flask app (if not already running) and opens it in Chrome.
-# build.sh copies this into the .app bundle and replaces __PROJECT__ with the repo path.
+# build.sh copies this into "Start Workout Tracker.app" (as run.sh) and replaces __PROJECT__ with the repo path.
 PROJECT="__PROJECT__"
 PORT=5055   # 5000 is taken by macOS AirPlay Receiver
 URL="http://127.0.0.1:$PORT"
